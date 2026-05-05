@@ -15,8 +15,7 @@ export default function Forensics() {
 
   const tabs = [
     { id: 'decryption', label: 'TLS / SSL Decryption' },
-    { id: 'extraction', label: 'File Extraction' },
-    { id: 'threats', label: 'Malware & Threat Hunting' },
+    { id: 'extraction', label: 'File Extraction' }
   ];
 
   return (
@@ -149,102 +148,7 @@ export default function Forensics() {
           </div>
         )}
 
-        {/* Threat Hunting */}
-        {activeTab === 'threats' && (
-          <div className="space-y-6">
-            <div className="bg-[#0d1320] rounded-xl border border-white/10 p-6">
-              <h3 className="text-xl font-bold mb-4 tracking-tight">Malware & Threat Hunting Sequences</h3>
-              <p className="text-[#8fa3c0] text-[13px] mb-6 leading-[1.6]">
-                Filters tailored specifically for Blue Teams, SOC Analysts, and Forensics investigations.
-              </p>
 
-              <div className="space-y-4">
-                {[
-                  {
-                    title: 'Command & Control (C2) Beaconing',
-                    color: 'text-[#ff4f5e]',
-                    bg: 'bg-[#ff4f5e]/10',
-                    desc: 'Detect periodic, repetitive call-outs to malicious infrastructure.',
-                    filters: [
-                      { f: 'dns.qry.type == 16 and dns.resp.len > 100', d: 'TXT records used for C2 instructions' },
-                      { f: 'http.request.uri matches "^/[A-Za-z0-9]{4,5}$"', d: 'Common Cobalt Strike beacon URI pattern' },
-                      { f: 'tls.handshake.extensions.server_name matches "[0-9]{1,3}\\\\.[0-9]{1,3}"', d: 'IP address used in SNI (highly suspicious)' },
-                      { f: 'http.user_agent contains "WinHTTP"', d: 'Default Windows API User-Agent (often used by scripts/malware)' },
-                    ]
-                  },
-                  {
-                    title: 'Data Exfiltration',
-                    color: 'text-[#ffb020]',
-                    bg: 'bg-[#ffb020]/10',
-                    desc: 'Spotting sensitive data leaving the network.',
-                    filters: [
-                      { f: 'tcp.len > 5000 and (tcp.dstport != 443 and tcp.dstport != 80)', d: 'Large outbound transfers on non-standard ports' },
-                      { f: 'dns.qry.name.len > 100 and dns.flags.response == 0', d: 'DNS tunneling: unusually long subdomains (data encoded in name)' },
-                      { f: 'icmp.data_len > 48', d: 'ICMP tunneling/exfiltration (ping payload is too large)' },
-                    ]
-                  },
-                  {
-                    title: 'Lateral Movement (SMB / Admin Shares)',
-                    color: 'text-[#00d4ff]',
-                    bg: 'bg-[#00d4ff]/10',
-                    desc: 'Worms, ransomware (WannaCry), and attackers moving PC-to-PC.',
-                    filters: [
-                      { f: 'smb2.cmd == 0x03 and smb2.tree contains "IPC$"', d: 'Connecting to IPC$ (often enumeration/Psexec)' },
-                      { f: 'smb2.tree contains "ADMIN$" or smb2.tree contains "C$"', d: 'Accessing hidden administrative shares' },
-                      { f: 'tcp.port == 445 and tcp.flags.syn==1', d: 'SMB port scanning across the network' },
-                    ]
-                  },
-                  {
-                    title: 'Web Exploitation (SQLi / XSS)',
-                    color: 'text-[#b57aff]',
-                    bg: 'bg-[#b57aff]/10',
-                    desc: 'Detecting injection strings in plaintext HTTP payloads.',
-                    filters: [
-                      { f: 'http.request.uri matches "(?i)(select|union|insert.*into)"', d: 'SQL Injection keywords in URL path or parameters' },
-                      { f: 'http.request.uri matches "(?i)<script" or http.request.uri contains "%3Cscript"', d: 'Basic Cross-Site Scripting (XSS) attempts' },
-                      { f: 'http.request.uri contains "../" or http.request.uri contains "..%2f"', d: 'Directory traversal attacks' },
-                    ]
-                  }
-                ].map((sec, si) => (
-                  <div key={si} className="border border-white/10 rounded-md overflow-hidden bg-[#080c14]">
-                    <div className={`px-4 py-2 text-[12px] font-bold ${sec.color} ${sec.bg} border-b border-white/10`}>
-                      {sec.title}
-                    </div>
-                    <div className="p-4">
-                      <p className="text-[12px] text-[#8fa3c0] mb-3">{sec.desc}</p>
-                      <div className="space-y-3">
-                        {sec.filters.map((fil, fi) => {
-                          const uid = `threat-${si}-${fi}`;
-                          return (
-                            <div key={fi} className="flex flex-col md:flex-row md:items-start justify-between gap-3 group">
-                              <div className="flex-1">
-                                <span 
-                                  className="font-mono text-[#00d4ff] text-[12px] cursor-pointer hover:text-[#00eeff] break-all leading-[1.6]"
-                                  onClick={() => copyToClipboard(fil.f, uid)}
-                                >
-                                  {fil.f}
-                                </span>
-                                <div className="text-[11px] text-[#8fa3c0] mt-0.5">{fil.d}</div>
-                              </div>
-                              <button 
-                                onClick={() => copyToClipboard(fil.f, uid)}
-                                className={`shrink-0 self-start p-1.5 rounded border text-[10px] transition-all whitespace-nowrap ${
-                                  copiedKeys[uid] ? 'border-[#00ff9d] text-[#00ff9d] bg-[#00ff9d]/10' : 'border-white/10 text-[#4d6278] bg-transparent opacity-0 group-hover:opacity-100 hover:text-[#e2eaf8] hover:border-[#00d4ff]/50'
-                                }`}
-                              >
-                                {copiedKeys[uid] ? <Check size={14}/> : <Copy size={14}/>}
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

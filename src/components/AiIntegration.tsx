@@ -16,6 +16,7 @@ export default function AiIntegration() {
   const tabs = [
     { id: 'dataprep', label: 'PCAP to AI (Data Prep)' },
     { id: 'pyshark_llm', label: 'PyShark + LLM Workflows' },
+    { id: 'export_summarize', label: 'GUI Export & Prompting' },
   ];
 
   return (
@@ -197,6 +198,93 @@ summarize_incident('malware_traffic.pcap')`}
                     </div>
                     <button onClick={() => copyToClipboard(`import pyshark...`, 'pyshark_llm_2')} className={`mt-1 md:mt-0 px-3 py-1.5 rounded border font-mono text-[10px] transition-colors whitespace-nowrap self-start ${copiedKeys['pyshark_llm_2'] ? 'border-[#00ff9d] text-[#00ff9d] bg-[#00ff9d]/[0.08]' : 'border-white/10 text-[#4d6278] bg-transparent hover:border-[#00d4ff] hover:text-[#00d4ff]'}`}>{copiedKeys['pyshark_llm_2'] ? 'copied!' : 'copy'}</button>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* GUI Export & Summarize */}
+        {activeTab === 'export_summarize' && (
+          <div className="space-y-8">
+            <div className="bg-[#0d1320] rounded-xl border border-white/10 overflow-hidden shadow-2xl">
+              <div className="p-6 border-b border-white/10 bg-gradient-to-r from-[#a855f7]/10 to-transparent">
+                <h3 className="text-xl font-bold mb-2 tracking-tight text-[#e2eaf8]">Export to AI via Wireshark GUI</h3>
+                <p className="text-[#8fa3c0] text-[13px] leading-[1.6] max-w-3xl">
+                  Step-by-step guide to exporting packet data seamlessly from the Wireshark GUI into CSV or JSON formats, perfect for copying and pasting into chat interfaces like ChatGPT, Claude, or Gemini.
+                </p>
+              </div>
+              
+              <div className="p-6 space-y-6">
+                <div>
+                  <h4 className="text-[16px] font-bold tracking-tight mb-4 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded bg-[#a855f7]/20 text-[#a855f7] text-[12px]">1</span>
+                    Exporting as CSV (Best for LLM Context Windows)
+                  </h4>
+                  <p className="text-[#8fa3c0] text-[13px] mb-4">
+                    CSV is incredibly dense and consumes very few tokens compared to JSON. Use this method when you want to feed a summary or a timeline of packets to an LLM.
+                  </p>
+                  
+                  <ol className="list-decimal pl-5 space-y-3 text-[13px] text-[#e2eaf8] marker:text-[#a855f7]">
+                    <li>Filter your PCAP to isolate the exact traffic of interest (e.g., <code className="bg-[#111a2e] px-1.5 py-0.5 rounded text-[#00d4ff]">tcp.stream eq 4</code>).</li>
+                    <li>Ensure you have the right columns enabled in Wireshark (Time, Source, Destination, Protocol, Info). Add any extra columns you need (like <code>tcp.analysis.ack_rtt</code>).</li>
+                    <li>Go to <strong>File</strong> → <strong>Export Packet Dissections</strong> → <strong>As CSV...</strong></li>
+                    <li>Choose <strong>"Displayed"</strong> packets (ensure "Captured" is unchecked to avoid exporting the whole file).</li>
+                    <li>Save the file.</li>
+                  </ol>
+                </div>
+                
+                <div className="border-t border-white/10 pt-6">
+                  <h4 className="text-[16px] font-bold tracking-tight mb-4 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded bg-[#00d4ff]/20 text-[#00d4ff] text-[12px]">2</span>
+                    Exporting as JSON (Best for Deep Packet Inspection)
+                  </h4>
+                  <p className="text-[#8fa3c0] text-[13px] mb-4">
+                    JSON is extremely verbose because it includes every single dissected protocol layer. Only use this for a handful of packets. Look out for token limits.
+                  </p>
+                  <ol className="list-decimal pl-5 space-y-3 text-[13px] text-[#e2eaf8] marker:text-[#00d4ff]">
+                    <li>Filter the PCAP to no more than a few dozen packets.</li>
+                    <li>Go to <strong>File</strong> → <strong>Export Packet Dissections</strong> → <strong>As JSON...</strong></li>
+                    <li>Under Packet Range, ensure <strong>"Displayed"</strong> is selected.</li>
+                    <li>Under Packet Format, keep <strong>"Packet summary line"</strong> and <strong>"Packet Details: All expanded"</strong> to provide max context to the LLM.</li>
+                    <li>Save the file.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#0d1320] rounded-xl border border-white/10 overflow-hidden shadow-2xl">
+              <div className="p-6 border-b border-white/10 bg-[#111a2e] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                  <h3 className="text-[16px] font-bold tracking-tight text-[#00ff9d] mb-1">Ready-to-Use High-Level Summary Prompt</h3>
+                  <p className="text-[#8fa3c0] text-[12px]">Copy and paste this prompt, followed by your CSV data, directly into an LLM.</p>
+                </div>
+                <button 
+                  onClick={() => copyToClipboard(`You are an expert Network and Security Analyst. I am going to provide you with a CSV export of filtered packets from a Wireshark capture. \n\nHere are your instructions:\n1. Identify the core issue: Is this a performance problem (latency, retransmissions, zero windows), a connectivity issue (DNS failures, firewalls blocking traffic), or a security incident (port scans, anomalous payloads)?\n2. Construct a high-level incident summary explaining what occurred in this trace as if explaining it to a CTO.\n3. Provide a chronological timeline of key events.\n4. Recommend actionable remediation steps based on your findings.\n\nHere is the CSV packet data:\n[PASTE YOUR CSV DATA HERE]`, 'prompt_export')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] uppercase tracking-wider font-bold transition-all ${
+                    copiedKeys['prompt_export'] 
+                      ? 'bg-[#00ff9d]/20 text-[#00ff9d] border-transparent' 
+                      : 'bg-[#00ff9d] text-[#080c14] hover:bg-[#00cc80] border-transparent'
+                  }`}
+                >
+                  {copiedKeys['prompt_export'] ? <><Check size={14}/> Copied!</> : <><Copy size={14}/> Copy Prompt</>}
+                </button>
+              </div>
+              
+              <div className="p-6 bg-[#111a2e]/50">
+                <div 
+                  className="font-mono text-[13px] p-5 rounded-lg border border-[#00ff9d]/30 bg-[#080c14] text-[#e2eaf8] whitespace-pre-wrap leading-relaxed"
+                >
+{`You are an expert Network and Security Analyst. I am going to provide you with a CSV export of filtered packets from a Wireshark capture. 
+
+Here are your instructions:
+1. Identify the core issue: Is this a performance problem (latency, retransmissions, zero windows), a connectivity issue (DNS failures, firewalls blocking traffic), or a security incident (port scans, anomalous payloads)?
+2. Construct a high-level incident summary explaining what occurred in this trace as if explaining it to a CTO.
+3. Provide a chronological timeline of key events.
+4. Recommend actionable remediation steps based on your findings (e.g., "Increase TCP receive windows on Server X" or "Allow outbound UDP port 53 to 8.8.8.8").
+
+Here is the CSV packet data:
+[PASTE YOUR CSV DATA HERE]`}
                 </div>
               </div>
             </div>

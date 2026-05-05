@@ -7,6 +7,7 @@ import ProxySG from './components/ProxySG';
 import Profile from './components/Profile';
 import CaptureSetup from './components/CaptureSetup';
 import Forensics from './components/Forensics';
+import ThreatHunting from './components/ThreatHunting';
 import Protocols from './components/Protocols';
 import Automation from './components/Automation';
 import AiIntegration from './components/AiIntegration';
@@ -28,6 +29,7 @@ export default function App() {
     { id: 'learning', label: 'Learning' },
     { id: 'capture', label: 'CLI & Tapping' },
     { id: 'forensics', label: 'Forensics' },
+    { id: 'threats', label: 'Threat Hunting' },
     { id: 'protocols', label: 'Adv. Protocols' },
     { id: 'automation', label: 'Automation' },
     { id: 'ai', label: 'AI' },
@@ -78,6 +80,7 @@ export default function App() {
         {currentSection === 'learning' && <Learning />}
         {currentSection === 'capture' && <CaptureSetup />}
         {currentSection === 'forensics' && <Forensics />}
+        {currentSection === 'threats' && <ThreatHunting />}
         {currentSection === 'protocols' && <Protocols />}
         {currentSection === 'automation' && <Automation />}
         {currentSection === 'ai' && <AiIntegration />}
