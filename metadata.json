@@ -1,0 +1,6 @@
+{
+  "name": "Wireshark & PCAP Analysis Playbook",
+  "description": "Interactive playbook and toolkit for Wireshark network troubleshooting, featuring filter generation, TCP visualization, ProxySG debugging, and AI-assisted PCAP analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

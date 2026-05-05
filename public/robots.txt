@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wireshark-playbook.com/sitemap.xml
