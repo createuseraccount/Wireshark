@@ -36,6 +36,8 @@ import AiIntegration from './components/AiIntegration';
 import Analytics from './components/Analytics';
 import TcpVisualizer from './components/TcpVisualizer';
 import FilterBuilder from './components/FilterBuilder';
+import ThemeSwitcher from './components/ThemeSwitcher';
+
 
 interface NavGroup {
   group: string;
@@ -103,17 +105,18 @@ export default function App() {
     <div className="min-h-screen bg-[#080c14] text-[#e2eaf8] font-sans selection:bg-[#00d4ff]/30 selection:text-white flex flex-col lg:flex-row">
       
       {/* MOBILE TOP HEADER BAR */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-14 bg-[#080c14]/95 backdrop-blur-md border-b border-white/10 px-4 flex items-center justify-between">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-14 bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-color)] px-4 flex items-center justify-between">
         <button 
           onClick={() => setCurrentSection('home')}
-          className="font-mono text-sm font-bold text-[#00d4ff] flex items-center gap-2 bg-transparent cursor-pointer"
+          className="font-mono text-sm font-bold text-[var(--accent-cyan)] flex items-center gap-2 bg-transparent cursor-pointer"
         >
-          <span className="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse"></span>
-          WIRE<span className="text-white">SHARK</span>.REF
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)] animate-pulse"></span>
+          WIRE<span className="text-[var(--text-main)]">SHARK</span>.REF
         </button>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#00d4ff]/10 text-[#00d4ff] border border-[#00d4ff]/20">
+          <ThemeSwitcher compact={true} />
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/20">
             {activeItemLabel}
           </span>
           <button 
@@ -136,21 +139,21 @@ export default function App() {
 
       {/* DESKTOP SIDEBAR + MOBILE DRAWER */}
       <aside 
-        className={`fixed top-0 bottom-0 left-0 z-50 bg-[#0b101b] border-r border-white/10 flex flex-col transition-all duration-300 ease-in-out
+        className={`fixed top-0 bottom-0 left-0 z-50 bg-[var(--bg-sidebar)] border-r border-[var(--border-color)] flex flex-col transition-all duration-300 ease-in-out
           ${isMobileOpen ? 'translate-x-0 w-72' : '-translate-x-full lg:translate-x-0'}
           ${isCollapsed ? 'lg:w-20' : 'lg:w-64'}
         `}
       >
         {/* SIDEBAR LOGO & HEADER */}
-        <div className="h-16 border-b border-white/10 px-5 flex items-center justify-between shrink-0">
+        <div className="h-16 border-b border-[var(--border-color)] px-5 flex items-center justify-between shrink-0">
           <button 
             onClick={() => setCurrentSection('home')}
-            className="font-mono text-sm font-bold text-[#00d4ff] flex items-center gap-2.5 bg-transparent cursor-pointer overflow-hidden"
+            className="font-mono text-sm font-bold text-[var(--accent-cyan)] flex items-center gap-2.5 bg-transparent cursor-pointer overflow-hidden"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#00d4ff] animate-pulse shrink-0"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-cyan)] animate-pulse shrink-0"></span>
             {!isCollapsed && (
               <span className="tracking-tight text-base whitespace-nowrap">
-                WIRE<span className="text-white">SHARK</span>.REF
+                WIRE<span className="text-[var(--text-main)]">SHARK</span>.REF
               </span>
             )}
           </button>
@@ -158,7 +161,7 @@ export default function App() {
           {/* DESKTOP COLLAPSE TOGGLE */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#8fa3c0] hover:text-white hover:bg-white/10 transition-colors"
+            className="hidden lg:flex p-1.5 rounded-lg bg-white/5 border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-white/10 transition-colors"
             title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
             {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
@@ -167,7 +170,7 @@ export default function App() {
           {/* MOBILE CLOSE */}
           <button
             onClick={() => setIsMobileOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg bg-white/5 text-[#8fa3c0] hover:text-white"
+            className="lg:hidden p-1.5 rounded-lg bg-white/5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
           >
             <X size={18} />
           </button>
@@ -178,7 +181,7 @@ export default function App() {
           {navGroups.map((group, idx) => (
             <div key={idx} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-3 text-[10px] font-bold tracking-[1.5px] uppercase text-[#4d6278] mb-2">
+                <div className="px-3 text-[10px] font-bold tracking-[1.5px] uppercase text-[var(--text-dim)] mb-2">
                   {group.group}
                 </div>
               )}
@@ -194,14 +197,14 @@ export default function App() {
                     title={isCollapsed ? item.label : undefined}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group cursor-pointer relative ${
                       isActive 
-                        ? 'bg-[#00d4ff]/15 text-[#00d4ff] border border-[#00d4ff]/30 shadow-lg shadow-[#00d4ff]/5' 
-                        : 'text-[#8fa3c0] hover:text-white hover:bg-white/[0.04]'
+                        ? 'bg-[var(--accent-cyan)]/15 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/30 shadow-lg shadow-[var(--accent-cyan)]/5' 
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-white/[0.04]'
                     }`}
                   >
                     <Icon 
                       size={18} 
                       className={`shrink-0 transition-transform group-hover:scale-110 ${
-                        isActive ? 'text-[#00d4ff]' : 'text-[#8fa3c0] group-hover:text-white'
+                        isActive ? 'text-[var(--accent-cyan)]' : 'text-[var(--text-muted)] group-hover:text-[var(--text-main)]'
                       }`} 
                     />
 
@@ -214,8 +217,8 @@ export default function App() {
                     {!isCollapsed && item.badge && (
                       <span className={`text-[9px] uppercase px-1.5 py-0.5 rounded font-bold tracking-wider ${
                         isActive 
-                          ? 'bg-[#00d4ff]/20 text-[#00d4ff]' 
-                          : 'bg-white/10 text-[#8fa3c0] group-hover:text-white'
+                          ? 'bg-[var(--accent-cyan)]/20 text-[var(--accent-cyan)]' 
+                          : 'bg-white/10 text-[var(--text-muted)] group-hover:text-[var(--text-main)]'
                       }`}>
                         {item.badge}
                       </span>
@@ -223,7 +226,7 @@ export default function App() {
 
                     {/* COLLAPSED ACTIVE INDICATOR DOT */}
                     {isCollapsed && isActive && (
-                      <span className="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#00d4ff]"></span>
+                      <span className="absolute right-2 w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)]"></span>
                     )}
                   </button>
                 );
@@ -233,12 +236,19 @@ export default function App() {
         </div>
 
         {/* SIDEBAR FOOTER */}
-        {!isCollapsed && (
-          <div className="p-4 border-t border-white/10 bg-[#080c14]/50 text-center shrink-0">
-            <div className="text-[11px] font-mono font-semibold text-[#00d4ff]">Wireshark 3.6+ Reference</div>
-            <div className="text-[10px] text-[#4d6278] mt-0.5">Enterprise Packet Playbook</div>
-          </div>
-        )}
+        <div className="p-3 border-t border-[var(--border-color)] bg-[var(--bg-card)]/50 shrink-0 flex flex-col items-center gap-2">
+          {!isCollapsed ? (
+            <>
+              <div className="w-full flex justify-between items-center">
+                <span className="text-[10px] uppercase font-mono text-[var(--text-dim)] font-bold">Theme</span>
+                <ThemeSwitcher />
+              </div>
+              <div className="text-[10px] text-[var(--text-dim)] mt-0.5">Wireshark 3.6+ Reference</div>
+            </>
+          ) : (
+            <ThemeSwitcher compact={true} />
+          )}
+        </div>
       </aside>
 
       {/* MAIN CONTENT AREA */}
@@ -247,6 +257,22 @@ export default function App() {
           isCollapsed ? 'lg:pl-20' : 'lg:pl-64'
         }`}
       >
+        {/* DESKTOP TOP BAR */}
+        <header className="hidden lg:flex h-14 border-b border-[var(--border-color)] bg-[var(--bg-header)] backdrop-blur-md px-8 items-center justify-between sticky top-0 z-30">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono font-bold text-[var(--accent-cyan)] uppercase tracking-wider">
+              Section:
+            </span>
+            <span className="text-sm font-bold text-[var(--text-main)]">
+              {activeItemLabel}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <ThemeSwitcher />
+          </div>
+        </header>
+
         <main className="min-h-screen">
           {currentSection === 'home' && <Home onNavigate={setCurrentSection} />}
           {currentSection === 'filters' && <Filters />}
