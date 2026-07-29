@@ -1,6 +1,8 @@
 {
   "name": "Wireshark & PCAP Analysis Playbook",
-  "description": "Interactive playbook and toolkit for Wireshark network troubleshooting, featuring filter generation, TCP visualization, ProxySG debugging, and AI-assisted PCAP analysis.",
+  "description": "Interactive playbook and toolkit for Wireshark network troubleshooting, featuring filter generation, TCP visualization, vendor playbooks (Cisco, Palo Alto, F5, Zscaler, ProxySG), and AI-assisted PCAP analysis.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

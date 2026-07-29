@@ -3,27 +3,125 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The ultimate interactive Wireshark playbook and PCAP analyzer. Master network troubleshooting, complex display filters, TCP state visualization, ProxySG debugging, and AI-powered PCAP analysis." />
-    <meta name="keywords" content="Wireshark, PCAP, Network Analysis, Troubleshooting, Packet Capture, TCP, DNS, HTTP, ProxySG, Filter Builder, TCP Visualizer, network engineering, pcap analysis" />
-    <meta name="author" content="Bhavin" />
-    <meta name="robots" content="index, follow" />
+    <title>Wireshark & PCAP Network Analysis Playbook | Enterprise Packet Capture Reference</title>
+    
+    <meta name="description" content="The ultimate interactive Wireshark playbook & PCAP analyzer for network security engineers. Master display filters, TCP state visualizer, threat hunting, and vendor playbooks for Cisco, Palo Alto Networks, F5 BIG-IP, Zscaler, and Broadcom ProxySG." />
+    <meta name="keywords" content="Wireshark, PCAP, Wireshark display filters, packet analysis, network troubleshooting, Cisco Wireshark filters, Palo Alto GlobalProtect filters, F5 BIG-IP cookies, Zscaler SNI filters, ProxySG debugging, TCP visualizer, Threat hunting, PCAP forensics" />
+    <meta name="author" content="Wireshark Playbook" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#080c14" />
+    <link rel="canonical" href="https://wireshark-playbook.com/" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Wireshark & PCAP Network Analysis Playbook" />
-    <meta property="og:description" content="The ultimate interactive Wireshark playbook and PCAP analyzer. Master network troubleshooting, complex display filters, and TCP state visualization." />
+    <meta property="og:description" content="Master network troubleshooting with interactive display filters, TCP state visualizer, threat hunting, and vendor playbooks for Cisco, Palo Alto, F5, Zscaler & ProxySG." />
     <meta property="og:url" content="https://wireshark-playbook.com/" />
     <meta property="og:site_name" content="Wireshark Playbook" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://wireshark-playbook.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wireshark & PCAP Analysis Playbook Interface" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Wireshark & PCAP Network Analysis Playbook" />
-    <meta name="twitter:description" content="The ultimate interactive Wireshark playbook and PCAP analyzer. Master network troubleshooting, complex display filters, and TCP state visualization." />
+    <meta name="twitter:description" content="Interactive enterprise Wireshark reference guide with vendor playbooks (Cisco, Palo Alto, F5, Zscaler, ProxySG), TCP visualizer & PCAP threat hunting." />
+    <meta name="twitter:image" content="https://wireshark-playbook.com/og-image.png" />
 
-    <title>Wireshark & PCAP Network Analysis Playbook | Master Network Troubleshooting</title>
+    <!-- Structured Data: WebSite & SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Wireshark & PCAP Analysis Playbook",
+      "url": "https://wireshark-playbook.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://wireshark-playbook.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: SoftwareApplication / WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Wireshark & PCAP Analysis Playbook",
+      "operatingSystem": "All",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Interactive reference guide, filter lookup, and TCP state visualizer for Wireshark PCAP analysis and vendor-specific troubleshooting."
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage for Search Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the essential Wireshark display filters for Cisco devices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use 'cdp || hsrp || eigrp || vtp || dtp || sccp || pagp' to filter proprietary Cisco control plane protocols, HSRP redundancy, EIGRP routing, VTP/DTP trunking, and SCCP VoIP traffic in Wireshark."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to filter Palo Alto Networks GlobalProtect traffic in Wireshark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the display filter 'tcp.port in {4795 4796 4797} || udp.port == 4501 || pan_oss' to isolate GlobalProtect portal, gateway, IPsec VPN tunnels, and PAN-OS HA state sync."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to filter F5 BIG-IP persistence cookies and mcpd in Wireshark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filter F5 load balancer sessions using 'http.cookie contains \"BIGipServer\" || http.cookie contains \"TS\" || tcp.port == 4353 || http.server contains \"BigIP\"' to track server persistence and internal control traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to isolate Zscaler cloud proxy traffic in Wireshark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use 'tls.handshake.extensions_server_name contains \"zscaler\" || tls.handshake.extensions_server_name contains \"zscloud\" || http.host contains \"zscaler\" || http.user_agent contains \"Zscaler\"' to capture Zscaler TLS SNIs, PAC files, and ZCC agent traffic."
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <header>
+        <h1>Wireshark & PCAP Network Analysis Playbook</h1>
+        <p>Enterprise packet capture reference guide for network security engineers, analysts, and system administrators.</p>
+      </header>
+      <main>
+        <section>
+          <h2>Wireshark Display Filter Lookup</h2>
+          <p>Search over 100+ curated display filters for TCP, IP, DNS, HTTP/S, SSL/TLS, VoIP, SMB, and enterprise vendors.</p>
+        </section>
+        <section>
+          <h2>Vendor Playbooks</h2>
+          <p>Troubleshoot Broadcom ProxySG, Cisco Systems (CDP, HSRP, SCCP), Palo Alto Networks (GlobalProtect, PAN-OS), F5 BIG-IP (BIGipServer cookies, mcpd), and Zscaler (TLS SNI, PAC files).</p>
+        </section>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
