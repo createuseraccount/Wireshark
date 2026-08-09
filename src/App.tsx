@@ -18,7 +18,9 @@ import {
   Menu, 
   X, 
   ChevronLeft, 
-  ChevronRight 
+  ChevronRight,
+  Send,
+  ExternalLink
 } from 'lucide-react';
 
 import Home from './components/Home';
@@ -239,14 +241,37 @@ export default function App() {
         <div className="p-3 border-t border-[var(--border-color)] bg-[var(--bg-card)]/50 shrink-0 flex flex-col items-center gap-2">
           {!isCollapsed ? (
             <>
-              <div className="w-full flex justify-between items-center">
+              <a
+                href="https://t.me/wireshark_cyb"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 px-3 rounded-xl bg-[#0088cc]/15 hover:bg-[#0088cc]/25 border border-[#0088cc]/30 text-[#00d4ff] text-xs font-bold transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-2">
+                  <Send size={14} className="text-[#0088cc] group-hover:translate-x-0.5 transition-transform" />
+                  <span>Telegram Channel</span>
+                </div>
+                <ExternalLink size={12} className="opacity-70" />
+              </a>
+              <div className="w-full flex justify-between items-center pt-1">
                 <span className="text-[10px] uppercase font-mono text-[var(--text-dim)] font-bold">Theme</span>
                 <ThemeSwitcher />
               </div>
               <div className="text-[10px] text-[var(--text-dim)] mt-0.5">Wireshark 3.6+ Reference</div>
             </>
           ) : (
-            <ThemeSwitcher compact={true} />
+            <>
+              <a
+                href="https://t.me/wireshark_cyb"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-xl bg-[#0088cc]/15 hover:bg-[#0088cc]/25 border border-[#0088cc]/30 text-[#00d4ff] transition-all"
+                title="Join Wireshark Learning Community on Telegram"
+              >
+                <Send size={16} />
+              </a>
+              <ThemeSwitcher compact={true} />
+            </>
           )}
         </div>
       </aside>
@@ -269,6 +294,16 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3">
+            <a
+              href="https://t.me/wireshark_cyb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-xl bg-[#0088cc]/15 hover:bg-[#0088cc]/25 border border-[#0088cc]/30 text-[#00d4ff] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <Send size={14} className="text-[#0088cc]" />
+              <span>Telegram Community</span>
+              <ExternalLink size={12} className="opacity-70" />
+            </a>
             <ThemeSwitcher />
           </div>
         </header>

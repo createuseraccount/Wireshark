@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import CommunityCard from './CommunityCard';
 
 export default function Home({ onNavigate }: { onNavigate: (section: string) => void }) {
   const [packets, setPackets] = useState<{ id: number, w: number, dur: number, delay: number, bottom: number, color: string }[]>([]);
@@ -113,6 +114,10 @@ export default function Home({ onNavigate }: { onNavigate: (section: string) => 
             ></div>
           ))}
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 pt-10 pb-4">
+        <CommunityCard />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">

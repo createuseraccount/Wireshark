@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LEARN_TOPICS, LEARN_CONTENT } from '../data';
 import { X } from 'lucide-react';
+import CommunityCard from './CommunityCard';
 
 export default function Learning() {
   const [openTopic, setOpenTopic] = useState<string | null>(null);
@@ -32,7 +33,11 @@ export default function Learning() {
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-6 py-10">
+        <div className="mb-10">
+          <CommunityCard />
+        </div>
+
         <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4 mb-12">
           {LEARN_TOPICS.map(topic => (
             <div 
