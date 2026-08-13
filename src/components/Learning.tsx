@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LEARN_TOPICS, LEARN_CONTENT } from '../data';
 import { X } from 'lucide-react';
 import CommunityCard from './CommunityCard';
+import CourseCard from './CourseCard';
 
 export default function Learning() {
   const [openTopic, setOpenTopic] = useState<string | null>(null);
@@ -34,7 +35,8 @@ export default function Learning() {
       </div>
       
       <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="mb-10">
+        <div className="mb-10 space-y-6">
+          <CourseCard />
           <CommunityCard />
         </div>
 

@@ -20,7 +20,8 @@ import {
   ChevronLeft, 
   ChevronRight,
   Send,
-  ExternalLink
+  ExternalLink,
+  GraduationCap
 } from 'lucide-react';
 
 import Home from './components/Home';
@@ -242,6 +243,18 @@ export default function App() {
           {!isCollapsed ? (
             <>
               <a
+                href="https://www.udemy.com/course/wireshark-enterprise-network-troubleshooting/?referralCode=FE112B7F1FC8DCD88DD3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 px-3 rounded-xl bg-[#a435f0]/15 hover:bg-[#a435f0]/25 border border-[#a435f0]/30 text-[#d896ff] text-xs font-bold transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-2">
+                  <GraduationCap size={14} className="text-[#a435f0] group-hover:scale-110 transition-transform" />
+                  <span>Udemy Masterclass</span>
+                </div>
+                <ExternalLink size={12} className="opacity-70" />
+              </a>
+              <a
                 href="https://t.me/wireshark_cyb"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -261,6 +274,15 @@ export default function App() {
             </>
           ) : (
             <>
+              <a
+                href="https://www.udemy.com/course/wireshark-enterprise-network-troubleshooting/?referralCode=FE112B7F1FC8DCD88DD3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-xl bg-[#a435f0]/15 hover:bg-[#a435f0]/25 border border-[#a435f0]/30 text-[#d896ff] transition-all"
+                title="Wireshark Enterprise Network Troubleshooting on Udemy"
+              >
+                <GraduationCap size={16} />
+              </a>
               <a
                 href="https://t.me/wireshark_cyb"
                 target="_blank"
@@ -294,6 +316,16 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3">
+            <a
+              href="https://www.udemy.com/course/wireshark-enterprise-network-troubleshooting/?referralCode=FE112B7F1FC8DCD88DD3"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-xl bg-[#a435f0]/15 hover:bg-[#a435f0]/25 border border-[#a435f0]/30 text-[#d896ff] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <GraduationCap size={14} className="text-[#a435f0]" />
+              <span>Udemy Course</span>
+              <ExternalLink size={12} className="opacity-70" />
+            </a>
             <a
               href="https://t.me/wireshark_cyb"
               target="_blank"
